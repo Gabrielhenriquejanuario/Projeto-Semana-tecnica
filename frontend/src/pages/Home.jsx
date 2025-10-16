@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 import { Button } from '../components/ui/button';
-import { ExternalLink, Palette, BookOpen, Video, Code, Image, ScrollText, Gamepad2, Sparkles } from 'lucide-react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '../components/ui/dialog';
+import { ExternalLink, Palette, BookOpen, Video, Code, Image, ScrollText, Gamepad2, Sparkles, X } from 'lucide-react';
 import { gameInfo, inspirationSources, gameFeatures } from '../data/mock';
 
 const iconMap = {
@@ -16,9 +17,15 @@ const iconMap = {
 
 export const Home = () => {
   const [hoveredCard, setHoveredCard] = useState(null);
+  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
 
-  const handleSourceClick = (link) => {
-    window.open(link, '_blank', 'noopener,noreferrer');
+  const handleSourceClick = (source) => {
+    // Se for o vídeo, abre o modal
+    if (source.id === 3) {
+      setIsVideoModalOpen(true);
+    } else {
+      window.open(source.link, '_blank', 'noopener,noreferrer');
+    }
   };
 
   return (

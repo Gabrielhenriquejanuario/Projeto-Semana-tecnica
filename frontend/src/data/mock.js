@@ -28,7 +28,7 @@ export const inspirationSources = [
     title: "Vídeo de Pesquisa",
     category: "Pesquisa & Inspiração",
     description: "Este vídeo foi fundamental para entender mecânicas de jogos similares, técnicas de game design e elementos que tornam jogos pixel art memoráveis. Serviu como guia para decisões criativas e técnicas durante todo o desenvolvimento.",
-    link: "https://youtu.be/ypo83R7sIg0?si=oLK0i7geLyq2fxSs",
+    link: "https://youtu.be/-iTljUbiydA?si=XbRrodon3jJJ3U-U",
     icon: "video",
     color: "from-pink-500 to-rose-500"
   },

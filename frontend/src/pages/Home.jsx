@@ -55,27 +55,6 @@ export const Home = () => {
         </div>
       </section>
 
-      {/* Game Story Section */}
-      <section className="container mx-auto px-6 py-16">
-        <div className="max-w-4xl mx-auto">
-          <Card className="bg-slate-900/50 border-slate-800 backdrop-blur-sm">
-            <CardHeader>
-              <CardTitle className="text-2xl text-white flex items-center gap-3">
-                <div className="w-10 h-10 bg-gradient-to-br from-cyan-500 to-teal-500 rounded-lg flex items-center justify-center">
-                  <ScrollText className="w-5 h-5 text-white" />
-                </div>
-                Sobre o Jogo
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-slate-300 text-lg leading-relaxed">
-                {gameInfo.description}
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-
       {/* Game Features */}
       <section className="container mx-auto px-6 py-16">
         <div className="max-w-6xl mx-auto">

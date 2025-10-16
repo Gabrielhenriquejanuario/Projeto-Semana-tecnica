@@ -100,13 +100,14 @@ export const Home = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {inspirationSources.map((source) => {
               const IconComponent = iconMap[source.icon];
+              const isVideo = source.id === 3;
               return (
                 <Card
                   key={source.id}
                   className="group bg-slate-900/50 border-slate-800 backdrop-blur-sm hover:border-slate-700 transition-all duration-300 cursor-pointer overflow-hidden"
                   onMouseEnter={() => setHoveredCard(source.id)}
                   onMouseLeave={() => setHoveredCard(null)}
-                  onClick={() => handleSourceClick(source.link)}
+                  onClick={() => handleSourceClick(source)}
                 >
                   <CardHeader>
                     <div className="flex items-start justify-between">
@@ -123,11 +124,17 @@ export const Home = () => {
                           </CardDescription>
                         </div>
                       </div>
-                      <ExternalLink 
-                        className={`w-5 h-5 text-slate-600 group-hover:text-orange-400 transition-all duration-300 ${
-                          hoveredCard === source.id ? 'translate-x-1 -translate-y-1' : ''
-                        }`} 
-                      />
+                      {isVideo ? (
+                        <Video className={`w-5 h-5 text-slate-600 group-hover:text-orange-400 transition-all duration-300 ${
+                          hoveredCard === source.id ? 'scale-110' : ''
+                        }`} />
+                      ) : (
+                        <ExternalLink 
+                          className={`w-5 h-5 text-slate-600 group-hover:text-orange-400 transition-all duration-300 ${
+                            hoveredCard === source.id ? 'translate-x-1 -translate-y-1' : ''
+                          }`} 
+                        />
+                      )}
                     </div>
                   </CardHeader>
                   <CardContent>
@@ -140,11 +147,11 @@ export const Home = () => {
                         className="w-full border-slate-700 hover:border-orange-500 hover:bg-orange-500/10 hover:text-orange-400 text-slate-300 transition-all duration-300"
                         onClick={(e) => {
                           e.stopPropagation();
-                          handleSourceClick(source.link);
+                          handleSourceClick(source);
                         }}
                       >
-                        Visitar Site
-                        <ExternalLink className="w-4 h-4 ml-2" />
+                        {isVideo ? 'Assistir Vídeo' : 'Visitar Site'}
+                        {isVideo ? <Video className="w-4 h-4 ml-2" /> : <ExternalLink className="w-4 h-4 ml-2" />}
                       </Button>
                     </div>
                   </CardContent>
@@ -154,6 +161,28 @@ export const Home = () => {
           </div>
         </div>
       </section>
+
+      {/* Video Modal */}
+      <Dialog open={isVideoModalOpen} onOpenChange={setIsVideoModalOpen}>
+        <DialogContent className="max-w-4xl bg-slate-900 border-slate-800">
+          <DialogHeader>
+            <DialogTitle className="text-white text-2xl">Vídeo de Pesquisa & Inspiração</DialogTitle>
+          </DialogHeader>
+          <div className="aspect-video w-full">
+            <iframe 
+              width="100%" 
+              height="100%" 
+              src="https://www.youtube.com/embed/ypo83R7sIg0?si=75JQyEzr_6mFTXV5" 
+              title="YouTube video player" 
+              frameBorder="0" 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+              referrerPolicy="strict-origin-when-cross-origin" 
+              allowFullScreen
+              className="rounded-lg"
+            ></iframe>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {/* Footer */}
       <footer className="border-t border-slate-800 bg-slate-950/50 backdrop-blur-sm mt-20">
